@@ -157,7 +157,113 @@
   class="w-full bg-gray-400 hover:bg-gray-500 text-white px-5 py-3 rounded-lg transition shadow font-medium">
   Cerrar sesión
 </button>
+    </div>
+
+<!-- PRESENTACIÓN ORAL — PANTALLA 1: Plan -->
+<div id="pantallaPresPlan" style="display:none;">
+  <button onclick="volverAlMenuOral()" class="text-[#4a7c3f] hover:underline mb-2 inline-block text-sm">← Volver al menú</button>
+  <h2 class="text-2xl font-semibold text-[#125423] mb-2">🎤 Presentación oral</h2>
+  <p class="text-gray-600 mb-4">Completá el plan de tu presentación. Todos los campos son obligatorios.</p>
+
+  <label class="font-medium text-[#125423]">Tema</label>
+  <input id="presTema" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 mb-3 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition">
+
+  <label class="font-medium text-[#125423]">Objetivo</label>
+  <input id="presObjetivo" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 mb-3 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition">
+
+  <label class="font-medium text-[#125423]">Público</label>
+  <input id="presPublico" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 mb-3 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition">
+
+  <label class="font-medium text-[#125423]">Idea central</label>
+  <textarea id="presIdeaCentral" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 mb-3 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition"></textarea>
+
+  <label class="font-medium text-[#125423]">Ideas clave</label>
+  <input id="presIdea1" type="text" placeholder="Idea clave 1" class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 mb-2 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition">
+  <input id="presIdea2" type="text" placeholder="Idea clave 2" class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition">
+  <input id="presIdea3" type="text" placeholder="Idea clave 3" class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition">
+
+  <label class="font-medium text-[#125423]">Material de referencia (abstract, notas propias o esquema)</label>
+  <textarea id="presMaterial" rows="8" oninput="presActualizarContador()" class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#4a7c3f] transition"></textarea>
+  <p class="text-xs text-gray-500 mb-4"><span id="presContadorPalabras" class="font-bold text-red-600">0</span> palabras (entre 100 y 1500)</p>
+
+  <button id="btnPresCrearPlan" onclick="presCrearPlan()"
+    class="w-full bg-[#125423] hover:bg-[#0a3d1a] text-white font-medium px-5 py-3 rounded-lg transition shadow-md">
+    Crear plan
+  </button>
+</div>
+
+<!-- PRESENTACIÓN ORAL — PANTALLA 2: Esquema -->
+<div id="pantallaPresEsquema" style="display:none;">
+  <h2 class="text-2xl font-semibold text-[#125423] mb-4">Tu esquema</h2>
+  <div class="p-5 bg-[#f4f2e0] rounded-xl text-[#125423] mb-4">
+    <div id="presEsquemaContenido"></div>
+    <div id="presVocabulario"></div>
   </div>
+  <p class="text-sm text-gray-600 mb-4">Vas a grabar 3 bloques (apertura, desarrollo y cierre) de hasta 90 segundos cada uno.</p>
+  <button onclick="presComenzarBloque()"
+    class="w-full bg-[#125423] hover:bg-[#0a3d1a] text-white font-medium px-5 py-3 rounded-lg transition shadow-md">
+    Comenzar con la apertura
+  </button>
+</div>
+
+<!-- PRESENTACIÓN ORAL — PANTALLA 3: Grabación por bloque -->
+<div id="pantallaPresGrabar" style="display:none;">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-semibold text-[#125423]">Bloque: <span id="presBloqueNombre"></span></h2>
+    <span class="text-sm text-gray-500">Bloque <span id="presBloqueNumero">1</span> de 3</span>
+  </div>
+
+  <div class="flex items-center gap-2 mb-3">
+    <span class="text-sm text-gray-500">Tiempo:</span>
+    <span id="presTimerDisplay" class="font-bold text-[#125423]">90s</span>
+    <div class="flex-1 bg-gray-200 rounded-full h-2">
+      <div id="presTimerBar" class="bg-[#4a7c3f] h-2 rounded-full transition-all" style="width:100%"></div>
+    </div>
+  </div>
+
+  <div class="bg-[#faf8ed] rounded-xl p-4 mb-4 min-h-16">
+    <p class="text-xs text-gray-500 mb-1">Tu respuesta:</p>
+    <p id="presTranscripcion" class="text-gray-700 italic">Presioná el botón para hablar...</p>
+  </div>
+
+  <div class="flex gap-3 mb-4">
+    <button id="presBtnGrabar" onclick="presIniciarGrabacion()"
+      class="flex-1 bg-[#2d5a33] hover:bg-[#1a3a1f] text-white px-4 py-3 rounded-lg transition shadow font-medium">
+      🎙️ Hablar
+    </button>
+    <button id="presBtnDetener" onclick="presDetenerGrabacion()" style="display:none;"
+      class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-lg transition shadow font-medium">
+      🔴 Grabando... tocá para detener
+    </button>
+  </div>
+
+  <div id="presFeedback" class="hidden p-4 border-l-4 border-[#4a7c3f] bg-[#f4f2e0] rounded-lg">
+    <div id="presFeedbackContenido" class="text-[#125423] mb-3"></div>
+    <button onclick="presPrepararBloque()"
+      class="w-full bg-[#c9a84c] hover:bg-[#a8873a] text-[#125423] px-4 py-2 rounded-lg transition shadow mb-3 font-medium">
+      🔁 Grabar de nuevo este bloque
+    </button>
+    <button id="presBtnSiguiente" onclick="presSiguienteBloque()"
+      class="w-full bg-[#125423] hover:bg-[#0a3d1a] text-white px-4 py-2 rounded-lg transition shadow">
+      Continuar
+    </button>
+  </div>
+</div>
+
+<!-- PRESENTACIÓN ORAL — PANTALLA 4: Informe final -->
+<div id="pantallaPresInforme" style="display:none;">
+  <h2 class="text-2xl font-semibold text-[#125423] mb-4">Informe de tu presentación</h2>
+  <div id="contenidoPresInforme" class="p-5 bg-[#f4f2e0] rounded-xl text-[#125423] mb-6"></div>
+  <button onclick="volverAlMenuOral()"
+    class="w-full bg-[#4a7c3f] hover:bg-[#2d5a33] text-white px-5 py-3 rounded-lg transition shadow font-medium mb-3">
+    ← Volver al menú
+  </button>
+  <button onclick="presCerrarSesion()"
+    class="w-full bg-gray-400 hover:bg-gray-500 text-white px-5 py-3 rounded-lg transition shadow font-medium">
+    Cerrar sesión
+  </button>
+</div>
+
 <!-- PANTALLA DESPEDIDA -->
 <div id="pantallaAdios" style="display:none; text-align:center; padding: 2rem 1rem;">
   <svg width="100%" viewBox="0 0 680 320" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -780,7 +886,13 @@ document.addEventListener("DOMContentLoaded", function() {
     if (idiomaParam) localStorage.setItem("bragi_idioma", idiomaParam);
     document.getElementById("codigoUsuario").value = codigoUsuario;
     document.getElementById("nivelOral").value = nivelOral;
-    document.getElementById("idiomaOral").value = idiomaOral;
+        document.getElementById("idiomaOral").value = idiomaOral;
+    if (params.get("modo") === "presentacion") {
+      ocultar("pantallaIdentificacion");
+      ocultar("pantallaContexto");
+      mostrar("pantallaPresPlan");
+      return;
+    }
 const retomarSesion = params.get("retomar_sesion");
 const retomarTurno = Number(params.get("retomar_turno")) || 0;
 const retomarContexto = params.get("retomar_contexto");
@@ -866,7 +978,331 @@ function volverAlMenuOral() {
   document.getElementById("pantallaFeedbackFinal").style.display = "none";
   document.getElementById("pantallaDialogo").style.display = "none";
   document.getElementById("contenidoFeedbackFinal").innerHTML = "";
-  window.location.href = APPS_SCRIPT_URL;
+    window.location.href = APPS_SCRIPT_URL;
+}
+
+// ============================================================
+// PRESENTACIÓN ORAL
+// ============================================================
+let presSesionId = "";
+const presBloques = ["apertura", "desarrollo", "cierre"];
+let presBloqueIdx = 0;
+let presMediaRecorder = null;
+let presAudioChunks = [];
+let presTimer = null;
+const PRES_SEGUNDOS_BLOQUE = 90;
+
+function presEsc(t) {
+  return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function presMayus(t) {
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+function presContarPalabras(texto) {
+  const t = String(texto || "").trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+function presActualizarContador() {
+  const n = presContarPalabras(document.getElementById("presMaterial").value);
+  const el = document.getElementById("presContadorPalabras");
+  el.innerText = n;
+  el.className = (n >= 100 && n <= 1500) ? "font-bold text-green-700" : "font-bold text-red-600";
+}
+
+async function presPost(payload) {
+  const response = await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  });
+  return await response.json();
+}
+
+async function presCrearPlan() {
+  const campos = {
+    tema: "presTema",
+    objetivo: "presObjetivo",
+    publico: "presPublico",
+    idea_central: "presIdeaCentral",
+    idea_1: "presIdea1",
+    idea_2: "presIdea2",
+    idea_3: "presIdea3",
+    material_referencia: "presMaterial"
+  };
+  const payload = {
+    action: "presentacionCrearPlan",
+    codigo: codigoUsuario,
+    nivel: nivelOral,
+    idioma: idiomaExplicacion,
+    idioma_practica: idiomaOral
+  };
+  for (const clave in campos) {
+    const valor = document.getElementById(campos[clave]).value.trim();
+    if (!valor) { mostrarMensaje("Completá todos los campos."); return; }
+    payload[clave] = valor;
+  }
+  const palabras = presContarPalabras(payload.material_referencia);
+  if (palabras < 100 || palabras > 1500) {
+    mostrarMensaje("El material de referencia debe tener entre 100 y 1500 palabras. Tiene " + palabras + ".");
+    return;
+  }
+
+  const btn = document.getElementById("btnPresCrearPlan");
+  btn.disabled = true;
+  btn.innerText = "⏳ Bragi está preparando tu esquema...";
+  try {
+    const data = await presPost(payload);
+    if (data.error) { mostrarMensaje(data.error); return; }
+    presSesionId = data.sesion_id;
+
+    const esq = data.esquema || {};
+    let html = "";
+    presBloques.forEach(function(b) {
+      html += "<p class='mb-2'><strong>" + presMayus(b) + ":</strong> " + presEsc(esq[b]) + "</p>";
+    });
+    document.getElementById("presEsquemaContenido").innerHTML = html;
+
+    const voc = data.vocabulario_clave || [];
+    document.getElementById("presVocabulario").innerHTML = voc.length > 0
+      ? "<p class='font-medium mt-3 mb-1'>Vocabulario clave:</p><ul class='list-disc list-inside text-sm'>" +
+        voc.map(function(v) { return "<li>" + presEsc(v.termino) + " — " + presEsc(v.traduccion) + "</li>"; }).join("") +
+        "</ul>"
+      : "";
+
+    ocultar("pantallaPresPlan");
+    mostrar("pantallaPresEsquema");
+  } catch(e) {
+    mostrarMensaje("Error al crear el plan: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "Crear plan";
+  }
+}
+
+function presComenzarBloque() {
+  presBloqueIdx = 0;
+  ocultar("pantallaPresEsquema");
+  mostrar("pantallaPresGrabar");
+  presPrepararBloque();
+}
+
+function presPrepararBloque() {
+  document.getElementById("presBloqueNombre").innerText = presMayus(presBloques[presBloqueIdx]);
+  document.getElementById("presBloqueNumero").innerText = presBloqueIdx + 1;
+  document.getElementById("presTranscripcion").innerText = "Presioná el botón para hablar...";
+  document.getElementById("presFeedback").classList.add("hidden");
+  presRestaurarBtn();
+}
+
+function presRestaurarBtn() {
+  clearInterval(presTimer);
+  document.getElementById("presTimerDisplay").innerText = PRES_SEGUNDOS_BLOQUE + "s";
+  document.getElementById("presTimerBar").style.width = "100%";
+  const btn = document.getElementById("presBtnGrabar");
+  btn.innerText = "🎙️ Hablar";
+  btn.disabled = false;
+  btn.style.display = "block";
+  document.getElementById("presBtnDetener").style.display = "none";
+}
+
+function presIniciarTimer() {
+  let seg = PRES_SEGUNDOS_BLOQUE;
+  document.getElementById("presTimerDisplay").innerText = seg + "s";
+  document.getElementById("presTimerBar").style.width = "100%";
+  clearInterval(presTimer);
+  presTimer = setInterval(function() {
+    seg--;
+    document.getElementById("presTimerDisplay").innerText = seg + "s";
+    document.getElementById("presTimerBar").style.width = ((seg / PRES_SEGUNDOS_BLOQUE) * 100) + "%";
+    if (seg <= 0) presDetenerGrabacion();
+  }, 1000);
+}
+
+function presIniciarGrabacion() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    mostrarMensaje("Tu navegador no soporta grabación.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(function(stream) {
+      presMediaRecorder = new MediaRecorder(stream);
+      presAudioChunks = [];
+      presMediaRecorder.ondataavailable = function(e) {
+        if (e.data && e.data.size > 0) presAudioChunks.push(e.data);
+      };
+      presMediaRecorder.onstop = function() {
+        stream.getTracks().forEach(function(t) { t.stop(); });
+        if (!presAudioChunks || presAudioChunks.length === 0) {
+          mostrarMensaje("No se capturó audio. Intentá de nuevo.");
+          presRestaurarBtn();
+          return;
+        }
+        const audioBlob = new Blob(presAudioChunks, { type: "audio/webm" });
+        document.getElementById("presBtnGrabar").innerText = "⏳ Transcribiendo...";
+        document.getElementById("presBtnGrabar").disabled = true;
+        presProcesarAudio(audioBlob);
+      };
+      presMediaRecorder.start();
+      document.getElementById("presBtnGrabar").style.display = "none";
+      document.getElementById("presBtnDetener").style.display = "block";
+      presIniciarTimer();
+    })
+    .catch(function(err) {
+      mostrarMensaje("No se pudo acceder al micrófono: " + err.message);
+    });
+}
+
+function presDetenerGrabacion() {
+  clearInterval(presTimer);
+  if (presMediaRecorder && presMediaRecorder.state !== "inactive") presMediaRecorder.stop();
+  document.getElementById("presBtnGrabar").style.display = "block";
+  document.getElementById("presBtnDetener").style.display = "none";
+}
+
+async function presProcesarAudio(audioBlob) {
+  try {
+    const base64 = await new Promise(function(resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function() { resolve(reader.result.split(",")[1]); };
+      reader.onerror = reject;
+      reader.readAsDataURL(audioBlob);
+    });
+
+    const t = await presPost({
+      action: "transcribirAudio",
+      codigo: codigoUsuario,
+      audio_base64: base64,
+      mime_type: audioBlob.type || "audio/webm",
+      idioma_practica: idiomaOral
+    });
+    if (t.error) {
+      mostrarMensaje("Error en transcripción: " + t.error);
+      presRestaurarBtn();
+      return;
+    }
+    const transcripcion = t.transcripcion ? t.transcripcion.trim() : "";
+    document.getElementById("presTranscripcion").innerText = transcripcion || "(sin respuesta)";
+    if (!transcripcion) {
+      mostrarMensaje("No se detectó voz. Probá grabar de nuevo.");
+      presRestaurarBtn();
+      return;
+    }
+
+    mostrarMensaje("Evaluando bloque...");
+    const ev = await presPost({
+      action: "presentacionEvaluarBloque",
+      codigo: codigoUsuario,
+      sesion_id: presSesionId,
+      bloque: presBloques[presBloqueIdx],
+      transcripcion: transcripcion,
+      idioma: idiomaExplicacion
+    });
+    if (ev.error) {
+      mostrarMensaje(ev.error);
+      presRestaurarBtn();
+      return;
+    }
+    presMostrarFeedbackBloque(ev);
+  } catch(e) {
+    mostrarMensaje("Error: " + e.message);
+    presRestaurarBtn();
+  }
+}
+
+function presMostrarFeedbackBloque(ev) {
+  let html = "";
+  if (ev.feedback_breve) html += "<p class='mb-2'>" + presEsc(ev.feedback_breve) + "</p>";
+  if (ev.coherencia_local) html += "<p class='mb-1'><strong>Coherencia del bloque:</strong> " + presEsc(ev.coherencia_local) + "</p>";
+  if (ev.pertinencia_plan) html += "<p class='mb-1'><strong>Ajuste a tu plan:</strong> " + presEsc(ev.pertinencia_plan) + "</p>";
+  if (ev.saludo) html += "<p class='mb-1'><strong>Saludo:</strong> " + presEsc(ev.saludo) + "</p>";
+  if (ev.cierre) html += "<p class='mb-1'><strong>Cierre:</strong> " + presEsc(ev.cierre) + "</p>";
+  if (ev.errores_lengua && ev.errores_lengua.length > 0) {
+    html += "<p class='font-medium mt-2 mb-1'>Errores de lengua:</p><ul class='list-disc list-inside text-sm'>";
+    ev.errores_lengua.forEach(function(e) {
+      html += "<li>" + presEsc(e.descripcion) + " → " + presEsc(e.correccion) + "</li>";
+    });
+    html += "</ul>";
+  }
+  document.getElementById("presFeedbackContenido").innerHTML = html;
+
+  const ultimo = presBloqueIdx === presBloques.length - 1;
+  document.getElementById("presBtnSiguiente").innerText = ultimo
+    ? "Ver informe final"
+    : "Continuar con " + presBloques[presBloqueIdx + 1];
+
+  document.getElementById("presBtnGrabar").style.display = "none";
+  document.getElementById("presBtnDetener").style.display = "none";
+  document.getElementById("presFeedback").classList.remove("hidden");
+}
+
+async function presSiguienteBloque() {
+  if (presBloqueIdx < presBloques.length - 1) {
+    presBloqueIdx++;
+    presPrepararBloque();
+  } else {
+    await presGenerarInforme();
+  }
+}
+
+async function presGenerarInforme() {
+  mostrarMensaje("Generando informe final...");
+  try {
+    const r = await presPost({
+      action: "presentacionInformeFinal",
+      codigo: codigoUsuario,
+      sesion_id: presSesionId,
+      idioma: idiomaExplicacion
+    });
+    if (r.error) { mostrarMensaje(r.error); return; }
+
+    function fila(etiqueta, valor) {
+      return valor ? "<p class='mb-2'><strong>" + etiqueta + ":</strong> " + presEsc(valor) + "</p>" : "";
+    }
+    let html = "";
+    html += fila("Resumen", r.resumen_general);
+    html += fila("Coherencia global", r.coherencia_global);
+    html += fila("Ajuste a tu plan", r.pertinencia_plan);
+    html += fila("Fidelidad al material de referencia", r.fidelidad_material);
+    html += "<div class='p-3 bg-white rounded-lg text-sm mb-3'>" +
+      "<p><strong>Saludo:</strong> " + presEsc(r.saludo) + "</p>" +
+      "<p><strong>Cierre:</strong> " + presEsc(r.cierre) + "</p>" +
+      "<p><strong>Invitación a participar o aclarar dudas:</strong> " + presEsc(r.invitacion_participacion) + "</p>" +
+      "<p><strong>Anécdota personal:</strong> " + presEsc(r.anecdota_personal) + "</p>" +
+      "<p><strong>Tono:</strong> " + presEsc(r.tono) + "</p></div>";
+    html += fila("Sobre el tono", r.tono_justificacion);
+    html += fila("Conectores y vocabulario", r.conectores_y_vocabulario);
+    if (r.errores_lengua && r.errores_lengua.length > 0) {
+      html += "<p class='font-medium mb-1'>Errores de lengua:</p><ul class='list-disc list-inside text-sm mb-3'>";
+      r.errores_lengua.forEach(function(e) {
+        html += "<li>" + presEsc(e.descripcion) + " → " + presEsc(e.correccion) + "</li>";
+      });
+      html += "</ul>";
+    }
+    if (r.afirmaciones_a_verificar && r.afirmaciones_a_verificar.length > 0) {
+      html += "<p class='font-medium mb-1'>Afirmaciones para verificar vos:</p><ul class='list-disc list-inside text-sm mb-3'>";
+      r.afirmaciones_a_verificar.forEach(function(a) { html += "<li>" + presEsc(a) + "</li>"; });
+      html += "</ul>";
+    }
+    html += fila("Próximo paso sugerido", r.sugerencia_siguiente);
+
+    document.getElementById("contenidoPresInforme").innerHTML = html;
+    ocultar("pantallaPresGrabar");
+    mostrar("pantallaPresInforme");
+  } catch(e) {
+    mostrarMensaje("Error al generar el informe: " + e.message);
+  }
+}
+
+function presCerrarSesion() {
+  ocultar("pantallaPresPlan");
+  ocultar("pantallaPresEsquema");
+  ocultar("pantallaPresGrabar");
+  ocultar("pantallaPresInforme");
+  document.getElementById("contenidoPresInforme").innerHTML = "";
+  document.getElementById("pantallaAdios").style.display = "block";
 }
 </script>
 </body>
